@@ -1,0 +1,31 @@
+name = "kmt-studio-talks-worker"
+compatibility_date = "2025-03-25"
+compatibility_flags = ["nodejs_compat"]
+main = "./worker.ts"
+workers_dev = false
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[observability.logs]
+enabled = true
+
+[[r2_buckets]]
+binding = "NEXT_INC_CACHE_R2_BUCKET"
+bucket_name = "talks-prod-next-cache"
+
+[placement]
+mode = "smart"
+
+[env.dev]
+name = "kmt-studio-talks-worker-dev"
+[[env.dev.r2_buckets]]
+binding = "NEXT_INC_CACHE_R2_BUCKET"
+bucket_name = "talks-dev-next-cache"
+
+[env.production]
+name = "kmt-studio-talks-worker-prod"
+[[env.production.r2_buckets]]
+binding = "NEXT_INC_CACHE_R2_BUCKET"
+bucket_name = "talks-prod-next-cache"
